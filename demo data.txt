@@ -1,0 +1,122 @@
+REGISTER: https://localhost:7087/api/auth/register
+METHOD: Post
+Body: {
+  "fullName": "Mahmud Sakib",
+  "email": "sakib@example.com",
+  "password": "123456"
+}
+==================================
+LOGIN: https://localhost:7087/api/auth/login
+METHOD: Post
+Body: {
+  "email": "sakib@example.com",
+  "password": "123456"
+}
+==================================
+UPLOAD IMAGE: https://localhost:7087/api/users/upload-image
+METHOD: post
+Body → form-data:
+KEY	VALUE	TYPE
+file	choose image	File
+==================================
+CREATE CV (Master + Details): https://localhost:7087/api/users
+Method: post
+Body:
+{
+  "fullName": "Mahmud Sakib",
+  "email": "sakib.cv@example.com",
+  "phone": "01750000000",
+  "birthDate": "1999-08-25",
+  "isActive": true,
+  "profileImageUrl": "images/1b3f92bb_photo.jpg",
+
+  "educations": [
+    {
+      "degreeName": "B.Sc in Computer Science",
+      "institute": "DIU",
+      "passingYear": 2022,
+      "result": "3.85"
+    },
+    {
+      "degreeName": "HSC",
+      "institute": "Govt Science College",
+      "passingYear": 2018,
+      "result": "4.90"
+    }
+  ],
+
+  "experiences": [
+    {
+      "companyName": "TechFusion Ltd",
+      "position": "Junior Developer",
+      "startDate": "2022-09-01",
+      "endDate": "2023-12-31",
+      "isCurrentJob": false
+    },
+    {
+      "companyName": "NextGen IT",
+      "position": "Software Engineer",
+      "startDate": "2024-01-01",
+      "isCurrentJob": true
+    }
+  ]
+}
+===================================
+GET ALL USERS: https://localhost:7087/api/users
+Method: get
+===================================
+GET SINGLE USER: https://localhost:7087/api/users/[id]
+method: get
+===================================
+FULL UPDATE (Add, Edit, Delete): https://localhost:7087/api/users/update-full/[ID]
+method: put
+body:
+{
+  "fullName": "Mahmud Sakib Updated",
+  "phone": "01750000123",
+  "birthDate": "1999-08-25",
+  "isActive": true,
+
+  "educations": [
+    {
+      "id": 1,
+      "degreeName": "B.Sc in CSE - Updated",
+      "institute": "DIU Updated",
+      "passingYear": 2022,
+      "result": "3.95"
+    },
+    {
+      "id": 0,
+      "degreeName": "M.Sc in Software Engineering",
+      "institute": "UAP",
+      "passingYear": 2026,
+      "result": "A+"
+    }
+  ],
+  "deletedEducationIds": [2],
+
+  "experiences": [
+    {
+      "id": 1,
+      "companyName": "TechFusion Ltd - Updated",
+      "position": "Senior Software Developer",
+      "startDate": "2022-09-01",
+      "endDate": "2024-12-31",
+      "isCurrentJob": false
+    },
+    {
+      "id": 0,
+      "companyName": "MetaSoft Bangladesh",
+      "position": "Lead Engineer",
+      "startDate": "2025-01-01",
+      "isCurrentJob": true
+    }
+  ],
+  "deletedExperienceIds": [2]
+}
+==============================
+DELETE FULL CV (User + All Details): https://localhost:7087/api/users/[ID]
+Method: delete
+
+
+

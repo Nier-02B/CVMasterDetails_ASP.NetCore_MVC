@@ -1,0 +1,7 @@
+CVMasterDetails – Secure User Management Web API
+
+Technology Stack:
+C#, ASP.NET Core Web API (.NET 9), Entity Framework Core, SQL Server, JWT Authentication, Swagger, Visual Studio
+
+Project Description:
+Developed a RESTful Web API using ASP.NET Core (.NET 9) to manage user and CV-related master data with secure authentication and authorization. The application follows a layered architecture with clear separation of concerns and uses dependency injection to ensure scalability and maintainability.
